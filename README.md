@@ -47,7 +47,7 @@ Wrap any remote Streamable HTTP MCP server behind **OAuth 2.1**, **cryptographic
    npm test
    ```
 
-4. **Run the 15-vector attack benchmark:**
+4. **Run the 16-vector attack benchmark:**
    ```bash
    npm run bench:attacks
    ```

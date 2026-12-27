@@ -144,6 +144,39 @@ describe("SSRF Upstream URL Validator", () => {
     ]);
     expect(ok).toBe("https://api.github.com/mcp");
   });
+
+  it("blocks expanded IPv4-mapped and reserved/transition IPv6 prefixes while allowing public IPv6", async () => {
+    const blockedIpv6Urls = [
+      "https://[0:0:0:0:0:ffff:127.0.0.1]/mcp",
+      "https://[0:0:0:0:0:ffff:a9fe:a9fe]/mcp",
+      "https://[::ffff:169.254.169.254]/mcp",
+      "https://[::127.0.0.1]/mcp",
+      "https://[64:ff9b::169.254.169.254]/mcp",
+      "https://[64:ff9b:1::1]/mcp",
+      "https://[2002:7f00:1::]/mcp",
+      "https://[2001:0000:4136:e378:8000:63bf:3fff:fdd2]/mcp",
+      "https://[2001:db8::1]/mcp",
+      "https://[100::1]/mcp",
+      "https://[fd00::1]/mcp",
+      "https://[fe80::1]/mcp",
+    ];
+    for (const u of blockedIpv6Urls) {
+      expect(validateUpstreamUrlSyntax(u).valid, `expected blocked: ${u}`).toBe(false);
+    }
+
+    // DNS resolving to expanded IPv4-mapped metadata address is blocked
+    await expect(
+      assertSafeUpstreamUrl("https://rebind6.example/mcp", async () => [
+        { address: "0:0:0:0:0:ffff:169.254.169.254" },
+      ]),
+    ).rejects.toThrow(/blocked private or metadata IP/);
+
+    // Public global unicast IPv6 passes without false positives
+    const pub = await assertSafeUpstreamUrl("https://public6.example/mcp", async () => [
+      { address: "2606:4700:4700::1111" },
+    ]);
+    expect(pub).toBe("https://public6.example/mcp");
+  });
 });
 
 describe("Circuit Breaker & Output Secret Redactor", () => {

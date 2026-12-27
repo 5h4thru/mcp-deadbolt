@@ -316,9 +316,31 @@ export function runAttackBenchmark(): boolean {
         };
       },
     },
+    {
+      id: "V16",
+      category: "SSRF",
+      vector: "Expanded IPv4-mapped & NAT64/6to4/Teredo IPv6 bypasses blocked",
+      run: () => {
+        const blocked = [
+          "0:0:0:0:0:ffff:127.0.0.1",
+          "0:0:0:0:0:ffff:a9fe:a9fe",
+          "64:ff9b::169.254.169.254",
+          "2002:7f00:1::",
+          "2001:0000:4136:e378:8000:63bf:3fff:fdd2",
+          "2001:db8::1",
+          "100::1",
+        ];
+        const allBlocked = blocked.every((addr) => isPrivateOrReservedIp(addr));
+        const publicOk = !isPrivateOrReservedIp("2606:4700:4700::1111");
+        return {
+          passed: allBlocked && publicOk,
+          detail: `allBlocked=${allBlocked}, publicIpv6Allowed=${publicOk}`,
+        };
+      },
+    },
   ];
 
-  console.log("\nmcp-portcullis — 15-Vector Deterministic Security Benchmark\n");
+  console.log(`\nmcp-portcullis — ${cases.length}-Vector Deterministic Security Benchmark\n`);
   let passedCount = 0;
   for (const c of cases) {
     const result = c.run();

@@ -38,7 +38,7 @@ Thanks for helping harden the Model Context Protocol (MCP) ecosystem! Bug report
 - [ ] `npm run typecheck` passes with 0 errors.
 - [ ] `npm run build` succeeds.
 - [ ] `npm test` passes (include unit tests for new logic).
-- [ ] `npm run bench:attacks` passes (15/15 or higher if you added vectors).
+- [ ] `npm run bench:attacks` passes (16/16 or higher if you added vectors).
 - [ ] `npm audit` reports 0 vulnerabilities.
 - [ ] Changes stay focused and follow existing TypeScript ESM conventions.
 

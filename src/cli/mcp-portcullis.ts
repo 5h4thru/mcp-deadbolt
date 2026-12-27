@@ -8,7 +8,7 @@ function printHelp(): void {
 
 Usage:
   mcp-portcullis verify-ledger <path-to-ledger.json>   Verify an exported SHA-256 hash-chained audit ledger offline
-  mcp-portcullis bench                                 Run the 15-vector deterministic MCP attack benchmark
+  mcp-portcullis bench                                 Run the 16-vector deterministic MCP attack benchmark
   mcp-portcullis --help                                Show this help message
 `);
 }
