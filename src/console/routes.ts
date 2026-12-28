@@ -10,7 +10,7 @@ import {
   type AttackPlaygroundUpstream,
 } from "../demo/playground.js";
 import type { ServerConfig } from "../server/config.js";
-import type { ApprovalTicketStatus, PortcullisStore } from "../store/types.js";
+import type { ApprovalTicketStatus, DeadboltStore } from "../store/types.js";
 import type { ConsoleAuthenticatedRequest } from "./auth.js";
 
 const registerServerSchema = z
@@ -33,7 +33,7 @@ const demoToggleSchema = z
 
 export function createConsoleRouter(params: {
   config: ServerConfig;
-  store: PortcullisStore;
+  store: DeadboltStore;
   logger: Logger;
   demoUpstream?: AttackPlaygroundUpstream;
   simulateDemoCall?: (params: {
@@ -296,7 +296,7 @@ export function createConsoleRouter(params: {
     const entries = await store.listLedgerEntries(1000);
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="portcullis-audit-ledger.json"',
+      'attachment; filename="deadbolt-audit-ledger.json"',
     );
     res.json({
       exportedAt: new Date().toISOString(),

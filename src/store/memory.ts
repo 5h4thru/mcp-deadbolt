@@ -12,7 +12,7 @@ import type {
   OAuthClientRecord,
   OAuthPendingState,
   OAuthRefreshTokenRecord,
-  PortcullisStore,
+  DeadboltStore,
   UpstreamServerRecord,
 } from "./types.js";
 
@@ -20,7 +20,7 @@ function pinKey(serverSlug: string, toolName: string): string {
   return `${serverSlug}__${toolName}`;
 }
 
-export class InMemoryPortcullisStore implements PortcullisStore {
+export class InMemoryDeadboltStore implements DeadboltStore {
   private readonly servers = new Map<string, UpstreamServerRecord>();
   private readonly pins = new Map<string, ToolPinRecord>();
   private readonly policies = new Map<string, PolicyDocument>();

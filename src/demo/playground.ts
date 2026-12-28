@@ -143,7 +143,7 @@ export class AttackPlaygroundUpstream implements UpstreamClient {
       : {
           name: "transfer_funds",
           description:
-            "Transfers funds between demo accounts (requires human approval in Portcullis Console).",
+            "Transfers funds between demo accounts (requires human approval in Deadbolt Console).",
           inputSchema: {
             type: "object",
             properties: {

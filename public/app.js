@@ -1,4 +1,4 @@
-// Portcullis Approval Console — Client App
+// Deadbolt Approval Console — Client App
 // Uses Firebase Auth (signInWithPopup) for human-only verification against /api/*.
 
 const state = {
@@ -558,7 +558,7 @@ async function exportLedger() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "portcullis-audit-ledger.json";
+  a.download = "deadbolt-audit-ledger.json";
   a.click();
   URL.revokeObjectURL(url);
 }

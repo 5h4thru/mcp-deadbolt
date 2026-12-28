@@ -4,18 +4,18 @@ import { verifyLedger, type LedgerEntry } from "../core/ledger.js";
 import { runAttackBenchmark } from "./bench-attacks.js";
 
 function printHelp(): void {
-  console.log(`mcp-portcullis CLI
+  console.log(`mcp-deadbolt CLI
 
 Usage:
-  mcp-portcullis verify-ledger <path-to-ledger.json>   Verify an exported SHA-256 hash-chained audit ledger offline
-  mcp-portcullis bench                                 Run the 16-vector deterministic MCP attack benchmark
-  mcp-portcullis --help                                Show this help message
+  mcp-deadbolt verify-ledger <path-to-ledger.json>   Verify an exported SHA-256 hash-chained audit ledger offline
+  mcp-deadbolt bench                                 Run the 16-vector deterministic MCP attack benchmark
+  mcp-deadbolt --help                                Show this help message
 `);
 }
 
 function runVerifyLedger(filePath: string | undefined): void {
   if (!filePath) {
-    console.error("Usage: mcp-portcullis verify-ledger <path-to-exported-ledger.json>");
+    console.error("Usage: mcp-deadbolt verify-ledger <path-to-exported-ledger.json>");
     process.exit(2);
   }
 

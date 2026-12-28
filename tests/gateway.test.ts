@@ -8,15 +8,15 @@ import {
   type UpstreamGoogleIdentity,
 } from "../src/oauth/service.js";
 import {
-  createPortcullisApp,
+  createDeadboltApp,
   seedDemoServerIfEnabled,
 } from "../src/server/app.js";
 import { loadServerConfig, type ServerConfig } from "../src/server/config.js";
 import { createLogger } from "../src/server/logger.js";
-import { InMemoryPortcullisStore } from "../src/store/memory.js";
+import { InMemoryDeadboltStore } from "../src/store/memory.js";
 
-const TEST_SIGNING_KEY = "portcullis-test-signing-key-with-at-least-32-chars!!";
-const TEST_BASE_URL = "https://portcullis.example.test";
+const TEST_SIGNING_KEY = "deadbolt-test-signing-key-with-at-least-32-chars!!";
+const TEST_BASE_URL = "https://deadbolt.example.test";
 const OWNER_EMAIL = "owner@example.com";
 const HUMAN_FIREBASE_TOKEN = "firebase-human-id-token-valid";
 const ATTACKER_FIREBASE_TOKEN = "firebase-attacker-id-token";
@@ -65,24 +65,24 @@ function makeConfig(): ServerConfig {
     PORT: "8080",
     PUBLIC_BASE_URL: TEST_BASE_URL,
     ALLOWED_OWNER_EMAILS: OWNER_EMAIL,
-    PORTCULLIS_SIGNING_KEY: TEST_SIGNING_KEY,
+    DEADBOLT_SIGNING_KEY: TEST_SIGNING_KEY,
     STORE_BACKEND: "memory",
     ENABLE_DEMO_UPSTREAM: "true",
     APPROVAL_TTL_SECONDS: "300",
   });
 }
 
-describe("mcp-portcullis Phase 2b End-to-End Gateway & Console API", () => {
-  let store: InMemoryPortcullisStore;
+describe("mcp-deadbolt Phase 2b End-to-End Gateway & Console API", () => {
+  let store: InMemoryDeadboltStore;
   let googleVerifier: StubGoogleOAuthVerifier;
-  let app: ReturnType<typeof createPortcullisApp>["app"];
+  let app: ReturnType<typeof createDeadboltApp>["app"];
 
   beforeEach(async () => {
-    store = new InMemoryPortcullisStore();
+    store = new InMemoryDeadboltStore();
     googleVerifier = new StubGoogleOAuthVerifier();
     const config = makeConfig();
     await seedDemoServerIfEnabled(config, store);
-    const created = createPortcullisApp({
+    const created = createDeadboltApp({
       config,
       store,
       logger: createLogger("silent"),
@@ -244,7 +244,7 @@ describe("mcp-portcullis Phase 2b End-to-End Gateway & Console API", () => {
       })
       .expect(200);
     expect(readRes.body.result.isError).toBe(false);
-    expect(readRes.body.result._meta.portcullis.redacted_secrets).toBe(2);
+    expect(readRes.body.result._meta.deadbolt.redacted_secrets).toBe(2);
     const readText = readRes.body.result.content[0].text as string;
     expect(readText).toContain("[REDACTED_AWS_ACCESS_KEY]");
     expect(readText).toContain("[REDACTED_GITHUB_TOKEN]");
@@ -324,7 +324,7 @@ describe("mcp-portcullis Phase 2b End-to-End Gateway & Console API", () => {
           arguments: {
             ...transferArgs,
             amount: 4999,
-            _portcullis_approval_ticket: ticketId,
+            _deadbolt_approval_ticket: ticketId,
           },
         },
       })
@@ -466,7 +466,7 @@ describe("mcp-portcullis Phase 2b End-to-End Gateway & Console API", () => {
 
   it("serves Approval Console UI, safe public config, and authenticated Attack Playground simulator", async () => {
     const htmlRes = await request(app).get("/").expect(200);
-    expect(htmlRes.text).toContain("Portcullis");
+    expect(htmlRes.text).toContain("Deadbolt");
     expect(htmlRes.text).toContain("Live Approval Queue");
 
     const cfgRes = await request(app).get("/api/public-config").expect(200);

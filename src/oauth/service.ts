@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { createRemoteJWKSet, jwtVerify, SignJWT } from "jose";
 import type { ServerConfig } from "../server/config.js";
-import type { PortcullisStore } from "../store/types.js";
+import type { DeadboltStore } from "../store/types.js";
 
 const GOOGLE_JWKS = createRemoteJWKSet(
   new URL("https://www.googleapis.com/oauth2/v3/certs"),
@@ -137,7 +137,7 @@ export class OAuthService {
 
   constructor(
     private readonly config: ServerConfig,
-    private readonly store: PortcullisStore,
+    private readonly store: DeadboltStore,
     googleVerifier?: GoogleOAuthVerifier,
   ) {
     this.signingKeyBytes = new TextEncoder().encode(config.auth.signingKey);

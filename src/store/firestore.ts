@@ -13,7 +13,7 @@ import type {
   OAuthClientRecord,
   OAuthPendingState,
   OAuthRefreshTokenRecord,
-  PortcullisStore,
+  DeadboltStore,
   UpstreamServerRecord,
 } from "./types.js";
 
@@ -30,7 +30,7 @@ export interface FirestoreStoreOptions {
   databaseId: string;
 }
 
-export class FirestorePortcullisStore implements PortcullisStore {
+export class FirestoreDeadboltStore implements DeadboltStore {
   private readonly db: Firestore;
 
   constructor(options: FirestoreStoreOptions) {

@@ -1,4 +1,4 @@
-# Contributing to `mcp-portcullis`
+# Contributing to `mcp-deadbolt`
 
 Thanks for helping harden the Model Context Protocol (MCP) ecosystem! Bug reports, new attack benchmark vectors, policy improvements, and documentation fixes are all welcome.
 
@@ -7,8 +7,8 @@ Thanks for helping harden the Model Context Protocol (MCP) ecosystem! Bug report
 1. **Prerequisites:** Node.js 22+ and Git.
 2. **Fork & clone:**
    ```bash
-   git clone https://github.com/<your-username>/mcp-portcullis.git
-   cd mcp-portcullis
+   git clone https://github.com/<your-username>/mcp-deadbolt.git
+   cd mcp-deadbolt
    npm install
    ```
 3. **Run the full local check suite:**

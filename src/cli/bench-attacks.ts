@@ -340,7 +340,7 @@ export function runAttackBenchmark(): boolean {
     },
   ];
 
-  console.log(`\nmcp-portcullis — ${cases.length}-Vector Deterministic Security Benchmark\n`);
+  console.log(`\nmcp-deadbolt — ${cases.length}-Vector Deterministic Security Benchmark\n`);
   let passedCount = 0;
   for (const c of cases) {
     const result = c.run();

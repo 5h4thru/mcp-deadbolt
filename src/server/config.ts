@@ -29,9 +29,9 @@ const envSchema = z.object({
   ALLOWED_OWNER_EMAILS: z.string().min(1, "ALLOWED_OWNER_EMAILS is required"),
   GOOGLE_OAUTH_CLIENT_ID: z.string().default(""),
   GOOGLE_OAUTH_CLIENT_SECRET: z.string().default(""),
-  PORTCULLIS_SIGNING_KEY: z
+  DEADBOLT_SIGNING_KEY: z
     .string()
-    .min(32, "PORTCULLIS_SIGNING_KEY must be at least 32 characters")
+    .min(32, "DEADBOLT_SIGNING_KEY must be at least 32 characters")
     .optional(),
   MCP_ACCESS_TOKEN_TTL_SECONDS: z.coerce
     .number()
@@ -43,7 +43,7 @@ const envSchema = z.object({
   // Storage
   STORE_BACKEND: z.enum(["firestore", "memory"]).optional(),
   GCP_PROJECT_ID: z.string().optional(),
-  FIRESTORE_DATABASE_ID: z.string().min(1).default("mcp-portcullis-db"),
+  FIRESTORE_DATABASE_ID: z.string().min(1).default("mcp-deadbolt-db"),
 
   // Policy & Gateway defaults
   DEFAULT_TOOL_ACTION: policyActionSchema.default("deny"),
@@ -103,7 +103,7 @@ export function loadServerConfig(
   const publicBaseUrl =
     parsed.PUBLIC_BASE_URL ?? `http://localhost:${parsed.PORT}`;
   const signingKey =
-    parsed.PORTCULLIS_SIGNING_KEY ?? crypto.randomBytes(32).toString("base64url");
+    parsed.DEADBOLT_SIGNING_KEY ?? crypto.randomBytes(32).toString("base64url");
 
   return {
     port: parsed.PORT,

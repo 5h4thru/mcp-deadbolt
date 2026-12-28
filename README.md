@@ -1,10 +1,10 @@
-# mcp-portcullis
+# mcp-deadbolt
 
 A fail-closed, serverless **security gateway and live human-in-the-loop (HITL) approval console** for remote **Model Context Protocol (MCP)** servers—built for **Google Cloud Run**, **Cloud Firestore**, and **Firebase Auth**.
 
 Wrap any remote Streamable HTTP MCP server behind **OAuth 2.1**, **cryptographic tool-schema pinning**, **invisible-Unicode concealment detection**, **deterministic argument policies**, **out-of-band web/mobile approvals**, and an **offline-verifiable SHA-256 hash-chained audit ledger**. Works with the **Gemini app** (`gemini.google.com` & Mobile), **Google Antigravity**, Claude, Cursor, and any compliant Streamable HTTP MCP client.
 
-![mcp-portcullis Attack Playground Walkthrough](docs/assets/demo.gif)
+![mcp-deadbolt Attack Playground Walkthrough](docs/assets/demo.gif)
 
 *51-second walkthrough: TOFU tool pinning, deterministic AWS/GitHub secret redaction, `argsHash`-locked out-of-band human approval, live rug-pull diff + decoded invisible-Unicode TAG-block quarantine, and SHA-256 hash-chain audit verification.*
 
@@ -28,8 +28,8 @@ Wrap any remote Streamable HTTP MCP server behind **OAuth 2.1**, **cryptographic
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/5h4thru/mcp-portcullis.git
-   cd mcp-portcullis
+   git clone https://github.com/5h4thru/mcp-deadbolt.git
+   cd mcp-deadbolt
    ```
 
 2. **Configure environment variables:**
@@ -37,7 +37,7 @@ Wrap any remote Streamable HTTP MCP server behind **OAuth 2.1**, **cryptographic
    ```bash
    cp .env.example .env
    ```
-   Set `ALLOWED_OWNER_EMAILS` to your Google account email, generate a 32-byte random `PORTCULLIS_SIGNING_KEY`, and configure your Google OAuth credentials.
+   Set `ALLOWED_OWNER_EMAILS` to your Google account email, generate a 32-byte random `DEADBOLT_SIGNING_KEY`, and configure your Google OAuth credentials.
 
 3. **Install, build, and test locally:**
    ```bash
@@ -58,7 +58,7 @@ Wrap any remote Streamable HTTP MCP server behind **OAuth 2.1**, **cryptographic
    npm run verify-ledger -- path/to/audit-ledger.json
 
    # Or via the CLI binary from any directory once built/linked
-   npx mcp-portcullis verify-ledger path/to/audit-ledger.json
+   npx mcp-deadbolt verify-ledger path/to/audit-ledger.json
    ```
 
 6. **Register upstream MCP servers & policies:**

@@ -1,13 +1,13 @@
 # Policy Engine, Security Algorithms & Protocol Contract
 
-This document defines the language-agnostic protocol rules, deterministic policy schema, invisible-Unicode detector, TOFU tool-pinning algorithm, out-of-band HITL approval protocol, and hash-chained audit ledger specification for **`mcp-portcullis`**.
+This document defines the language-agnostic protocol rules, deterministic policy schema, invisible-Unicode detector, TOFU tool-pinning algorithm, out-of-band HITL approval protocol, and hash-chained audit ledger specification for **`mcp-deadbolt`**.
 
 ---
 
 ## 1. MCP Wire & OAuth 2.1 Contract
 
 - **Endpoint:** `POST /mcp/:serverSlug` (Streamable HTTP, stateless JSON-RPC 2.0 per request).
-- **Authentication:** Every request requires `Authorization: Bearer <jwt>` issued by `mcp-portcullis`'s OAuth 2.1 server with:
+- **Authentication:** Every request requires `Authorization: Bearer <jwt>` issued by `mcp-deadbolt`'s OAuth 2.1 server with:
   - `iss === ${PUBLIC_BASE_URL}`
   - `aud === ${PUBLIC_BASE_URL}/mcp` (or `${PUBLIC_BASE_URL}/mcp/${serverSlug}`) per RFC 8707
   - `sub` ∈ `ALLOWED_OWNER_EMAILS`
@@ -119,7 +119,7 @@ canonicalTool = canonicalJson({
 schemaHash = "sha256:" + SHA256_HEX(UTF8(canonicalTool))
 ```
 - When `tools/list` observes a tool for the first time, it is stored as `status: "unapproved"` (or auto-pinned only if explicitly opted-in for trusted dev servers; default is **review-before-pin** or **TOFU-pin-with-alert** — configurable per server, defaulting to **TOFU pin on initial registration, quarantine on any subsequent drift**).
-- If `observedHash !== pinned.schemaHash`, `mcp-portcullis` immediately sets `status = "quarantined"`, saves `latestSnapshot` alongside `approvedSnapshot` for visual diffing in the Console, and refuses all calls to that tool until a human explicitly approves the new hash.
+- If `observedHash !== pinned.schemaHash`, `mcp-deadbolt` immediately sets `status = "quarantined"`, saves `latestSnapshot` alongside `approvedSnapshot` for visual diffing in the Console, and refuses all calls to that tool until a human explicitly approves the new hash.
 
 ### 4.2 i18n-Honest Invisible-Unicode Detection
 Inspired by real-world approval-view fidelity attacks (`mcp-turnstile`), the detector inspects UTF-8 codepoints in tool names, descriptions, schema descriptions, and call arguments:

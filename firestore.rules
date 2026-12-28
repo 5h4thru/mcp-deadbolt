@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Assumed Data Model:
-//   All collections in mcp-portcullis-db are owned and accessed exclusively by
+//   All collections in mcp-deadbolt-db are owned and accessed exclusively by
 //   the trusted Cloud Run backend via @google-cloud/firestore (ADC).
 //   The browser Approval Console authenticates users with Firebase Auth
 //   (Google Sign-In) and sends RS256 ID tokens to backend /api/* routes, where

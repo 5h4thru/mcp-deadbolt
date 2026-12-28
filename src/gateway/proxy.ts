@@ -20,12 +20,12 @@ import {
 import type { McpAuthenticatedRequest } from "../oauth/routes.js";
 import type { ServerConfig } from "../server/config.js";
 import type {
-  PortcullisStore,
+  DeadboltStore,
   UpstreamServerRecord,
 } from "../store/types.js";
 import { HttpUpstreamClient } from "./upstream.js";
 
-const APPROVAL_TICKET_ARG = "_portcullis_approval_ticket";
+const APPROVAL_TICKET_ARG = "_deadbolt_approval_ticket";
 const MAX_INLINE_WAIT_SECONDS = 15;
 const INLINE_POLL_INTERVAL_MS = 300;
 
@@ -71,7 +71,7 @@ function sleep(ms: number): Promise<void> {
 
 export function createGatewayRouter(params: {
   config: ServerConfig;
-  store: PortcullisStore;
+  store: DeadboltStore;
   logger: Logger;
   demoUpstream?: AttackPlaygroundUpstream;
   circuitBreaker?: CircuitBreaker;
@@ -167,7 +167,7 @@ export function createGatewayRouter(params: {
               protocolVersion: "2025-11-25",
               capabilities: { tools: { listChanged: false } },
               serverInfo: {
-                name: `mcp-portcullis:${serverSlug}`,
+                name: `mcp-deadbolt:${serverSlug}`,
                 version: "0.1.0",
               },
             }),
@@ -301,7 +301,7 @@ export function createGatewayRouter(params: {
                 mcpToolError(
                   rpcId,
                   "TOOL_QUARANTINED",
-                  "Tool is quarantined or unpinned. Review and approve it in the Portcullis Console before execution.",
+                  "Tool is quarantined or unpinned. Review and approve it in the Deadbolt Console before execution.",
                   {
                     console_url: `${config.publicBaseUrl}/?tab=pins&server=${encodeURIComponent(serverSlug)}`,
                   },
@@ -494,7 +494,7 @@ export function createGatewayRouter(params: {
                         approval_url: `${config.publicBaseUrl}/?ticket=${encodeURIComponent(ticketId)}`,
                         expires_at: expiresAt,
                         instructions:
-                          "Ask the user to approve this ticket in the Portcullis Console, then retry the exact same tool call (unchanged arguments).",
+                          "Ask the user to approve this ticket in the Deadbolt Console, then retry the exact same tool call (unchanged arguments).",
                       },
                     ),
                   );
@@ -538,7 +538,7 @@ export function createGatewayRouter(params: {
             jsonRpcResult(rpcId, {
               isError: upstreamRes.isError ?? false,
               _meta: {
-                portcullis: {
+                deadbolt: {
                   untrusted_content: true,
                   redacted_secrets: totalRedactions,
                   notice:
@@ -558,7 +558,7 @@ export function createGatewayRouter(params: {
             jsonRpcError(
               rpcId,
               -32601,
-              `Method "${body.method}" is not supported by mcp-portcullis`,
+              `Method "${body.method}" is not supported by mcp-deadbolt`,
             ),
           );
       } catch (err) {

@@ -1,6 +1,6 @@
 # System Architecture
 
-This document defines the architecture of **`mcp-portcullis`**, a fail-closed, serverless security gateway and live human-in-the-loop (HITL) approval console for remote Model Context Protocol (MCP) servers on **Google Cloud Run**, **Cloud Firestore**, and **Firebase Auth**.
+This document defines the architecture of **`mcp-deadbolt`**, a fail-closed, serverless security gateway and live human-in-the-loop (HITL) approval console for remote Model Context Protocol (MCP) servers on **Google Cloud Run**, **Cloud Firestore**, and **Firebase Auth**.
 
 ---
 
@@ -28,7 +28,7 @@ flowchart TB
         Browser["Web / Mobile Browser\n(Approval & Audit Console)"]
     end
 
-    subgraph CloudRun["Google Cloud Run — mcp-portcullis (HTTPS)"]
+    subgraph CloudRun["Google Cloud Run — mcp-deadbolt (HTTPS)"]
         Edge["HTTP Edge & Security Middleware\n• Body Size Caps & Origin Checks\n• Structured Redacted Logging"]
         OAuth["OAuth 2.1 Server\n• /.well-known/oauth-protected-resource\n• /.well-known/oauth-authorization-server\n• /oauth/register, /authorize, /callback, /token"]
         Gateway["MCP Governance Proxy\n• /mcp/:serverSlug (Streamable HTTP)\n• TOFU Tool-Schema Pinning\n• Invisible-Unicode Scanner\n• Deterministic Policy & Circuit Breaker\n• Output Redactor & Untrusted Framing"]
@@ -37,7 +37,7 @@ flowchart TB
     end
 
     subgraph GCP["Google Cloud Data & Identity"]
-        FS[("Cloud Firestore Enterprise\n(mcp-portcullis-db)\n• upstream_servers/\n• tool_pins/\n• policies/\n• approval_tickets/ (TTL)\n• audit_ledger/ (Hash-Chained)\n• oauth_* & rate_limits/")]
+        FS[("Cloud Firestore Enterprise\n(mcp-deadbolt-db)\n• upstream_servers/\n• tool_pins/\n• policies/\n• approval_tickets/ (TTL)\n• audit_ledger/ (Hash-Chained)\n• oauth_* & rate_limits/")]
         FBAuth["Firebase Auth\n(Google Sign-In)"]
     end
 
@@ -66,8 +66,8 @@ This flow works on **100% of stateless HTTP MCP clients** (including clients tha
 ```mermaid
 sequenceDiagram
     participant AI as MCP Client (Gemini / Antigravity)
-    participant GW as mcp-portcullis (Cloud Run)
-    participant FS as Firestore (mcp-portcullis-db)
+    participant GW as mcp-deadbolt (Cloud Run)
+    participant FS as Firestore (mcp-deadbolt-db)
     participant UI as Human via Approval Console (Web/Mobile)
     participant UP as Upstream MCP Server
 
@@ -96,7 +96,7 @@ sequenceDiagram
     GW->>FS: Mark ticket approved + issue single-use signed approval_receipt
     GW->>FS: Append hash-chained audit entry (status=approved, approver=email)
 
-    AI->>GW: Retry tools/call with _portcullis_approval_ticket = ticketId (or auto-consumed)
+    AI->>GW: Retry tools/call with _deadbolt_approval_ticket = ticketId (or auto-consumed)
     GW->>FS: Verify & atomically consume approved ticket (exact args hash match!)
     GW->>UP: Forward approved tools/call
     UP-->>GW: Upstream tool output
@@ -106,7 +106,7 @@ sequenceDiagram
 ```
 
 ### Why Binding the Approval Ticket to `argsHash` Matters
-When the human clicks **Approve** on `ticketId`, the approval is bound cryptographically to `SHA-256(serverSlug + toolName + canonicalJson(arguments))`. If a prompt-injected agent alters even a single character of the arguments when retrying with `ticketId`, `mcp-portcullis` immediately rejects the call with `APPROVAL_ARGS_MISMATCH` and logs a tamper alert.
+When the human clicks **Approve** on `ticketId`, the approval is bound cryptographically to `SHA-256(serverSlug + toolName + canonicalJson(arguments))`. If a prompt-injected agent alters even a single character of the arguments when retrying with `ticketId`, `mcp-deadbolt` immediately rejects the call with `APPROVAL_ARGS_MISMATCH` and logs a tamper alert.
 
 ---
 
@@ -125,7 +125,7 @@ When the human clicks **Approve** on `ticketId`, the approval is bound cryptogra
 
 ---
 
-## 5. Firestore Data Model (`mcp-portcullis-db`)
+## 5. Firestore Data Model (`mcp-deadbolt-db`)
 
 All collections are flat top-level collections with explicit `ownerId` fields (Firebase Auth UID) and strict `firestore.rules` (server-owned audit/OAuth collections set `allow write: if false;` for direct browser writes so all security state transitions go through verified backend routes):
 
@@ -143,6 +143,6 @@ All collections are flat top-level collections with explicit `ownerId` fields (F
 
 ## 6. Google Cloud Deployment Model
 
-- **Starter Tier Compatible:** Deploys directly via `gcloud alpha run deploy --source . --no-build --base-image=nodejs22 --run-upload --max=1 --no-cpu-boost` using named Firestore Enterprise database `mcp-portcullis-db` (`--free-tier-limited`) and Firebase Auth (Google Sign-In).
+- **Starter Tier Compatible:** Deploys directly via `gcloud alpha run deploy --source . --no-build --base-image=nodejs22 --run-upload --max=1 --no-cpu-boost` using named Firestore Enterprise database `mcp-deadbolt-db` (`--free-tier-limited`) and Firebase Auth (Google Sign-In).
 - **Standard GCP (`BYOP`) Ready:** Same codebase scales horizontally on Cloud Run (`min/max instances`), mounts signing & upstream secrets from **Google Cloud Secret Manager** (`--set-secrets`), and supports custom domains.
 - **Testability:** All storage operations sit behind an `AppStore` interface with both `FirestoreStore` (production) and `InMemoryStore` (fast offline `vitest` & GitHub Actions CI).

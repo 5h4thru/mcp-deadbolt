@@ -1,13 +1,13 @@
 # Threat Model & Security Verification Matrix
 
-This document analyzes threats against **`mcp-portcullis`** using STRIDE and maps each threat to concrete server-side mitigations and verifiable automated tests.
+This document analyzes threats against **`mcp-deadbolt`** using STRIDE and maps each threat to concrete server-side mitigations and verifiable automated tests.
 
 ---
 
 ## 1. Trust Boundaries
 
 ```text
-[Internet / AI Client] ──(Boundary 1: OAuth 2.1 + Owner Allowlist)──▶ mcp-portcullis /mcp
+[Internet / AI Client] ──(Boundary 1: OAuth 2.1 + Owner Allowlist)──▶ mcp-deadbolt /mcp
                                                                              │
 [Human Browser/Mobile] ──(Boundary 2: Firebase Auth + Owner Allowlist)──▶ Console /api/*
                                                                              │
@@ -36,9 +36,9 @@ This document analyzes threats against **`mcp-portcullis`** using STRIDE and map
 
 ---
 
-## 3. Honest Boundaries (What `mcp-portcullis` Does NOT Claim)
+## 3. Honest Boundaries (What `mcp-deadbolt` Does NOT Claim)
 
-- Does **not** stop an AI client from invoking local shell/filesystem tools that bypass `mcp-portcullis`.
+- Does **not** stop an AI client from invoking local shell/filesystem tools that bypass `mcp-deadbolt`.
 - Does **not** guarantee 100% detection of every novel natural-language prompt injection phrasing.
 - Does **not** sandbox code running *inside* a third-party remote upstream MCP server.
 

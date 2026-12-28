@@ -25,14 +25,14 @@ import {
   type GoogleOAuthVerifier,
 } from "../oauth/service.js";
 import type {
-  PortcullisStore,
+  DeadboltStore,
   UpstreamServerRecord,
 } from "../store/types.js";
 import type { ServerConfig } from "./config.js";
 
-export interface CreatePortcullisAppOptions {
+export interface CreateDeadboltAppOptions {
   config: ServerConfig;
-  store: PortcullisStore;
+  store: DeadboltStore;
   logger: Logger;
   googleVerifier?: GoogleOAuthVerifier;
   consoleTokenVerifier?: ConsoleTokenVerifier;
@@ -68,7 +68,7 @@ function loadPublicFirebaseConfig(): Record<string, unknown> | null {
 
 export async function seedDemoServerIfEnabled(
   config: ServerConfig,
-  store: PortcullisStore,
+  store: DeadboltStore,
 ): Promise<void> {
   if (!config.gateway.enableDemoUpstream) return;
   const existing = await store.getUpstreamServer(DEMO_SERVER_SLUG);
@@ -93,7 +93,7 @@ export async function seedDemoServerIfEnabled(
   }
 }
 
-export function createPortcullisApp(options: CreatePortcullisAppOptions): {
+export function createDeadboltApp(options: CreateDeadboltAppOptions): {
   app: Express;
   oauthService: OAuthService;
   demoUpstream?: AttackPlaygroundUpstream;

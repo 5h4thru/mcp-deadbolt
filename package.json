@@ -1,5 +1,5 @@
 {
-  "name": "mcp-portcullis",
+  "name": "mcp-deadbolt",
   "version": "0.1.1",
   "description": "Fail-closed serverless security gateway and live HITL approval console for remote MCP servers.",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "node": ">=22.0.0"
   },
   "bin": {
-    "mcp-portcullis": "./dist/cli/mcp-portcullis.js"
+    "mcp-deadbolt": "./dist/cli/mcp-deadbolt.js"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",

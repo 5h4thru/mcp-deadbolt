@@ -83,7 +83,7 @@ export interface OAuthRefreshTokenRecord {
   lastUsedAt: string;
 }
 
-export interface PortcullisStore {
+export interface DeadboltStore {
   // Upstream servers
   saveUpstreamServer(server: UpstreamServerRecord): Promise<void>;
   getUpstreamServer(slug: string): Promise<UpstreamServerRecord | null>;
