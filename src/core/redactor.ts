@@ -47,6 +47,30 @@ const SECRET_PATTERNS: SecretPattern[] = [
     regex: /\bBearer\s+[A-Za-z0-9._~+/=-]{20,}\b/gi,
   },
   {
+    kind: "slack_token",
+    regex: /\bxox[bpras]-[A-Za-z0-9-]{10,}\b/g,
+  },
+  {
+    kind: "slack_webhook",
+    regex: /https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9/]+/g,
+  },
+  {
+    kind: "discord_webhook",
+    regex: /https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\/[0-9]+\/[A-Za-z0-9_-]+/g,
+  },
+  {
+    kind: "stripe_key",
+    regex: /\b(?:rk_live|whsec)_[A-Za-z0-9]{16,}\b/g,
+  },
+  {
+    kind: "npm_token",
+    regex: /\bnpm_[A-Za-z0-9]{20,}\b/g,
+  },
+  {
+    kind: "huggingface_token",
+    regex: /\bhf_[A-Za-z0-9]{20,}\b/g,
+  },
+  {
     kind: "generic_sk_key",
     regex: /\bsk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}\b/g,
   },
