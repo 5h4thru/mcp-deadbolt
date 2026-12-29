@@ -250,4 +250,21 @@ describe("Circuit Breaker & Output Secret Redactor", () => {
     expect(report.sanitized).toContain("[REDACTED_PEM_PRIVATE_KEY]");
     expect(report.untrustedNotice).toContain("untrusted external data");
   });
+
+  it("redacts Slack, Discord, Stripe, npm, and Hugging Face secrets", () => {
+    const fakes = [
+      "xoxb-" + "1234567890-abcdefghijkl",
+      "https://hooks.slack.com/" + "services/T00000000/B00000000/abcdefghijklmnopqrstuvwx",
+      "https://discord.com/api/" + "webhooks/123456789012345678/abcdefghijklmnopqrstuvwxyz0123456789_-ABC",
+      "rk_live_" + "1234567890abcdefghij",
+      "whsec_" + "1234567890abcdefghij",
+      "npm_" + "1234567890abcdefghijklmnopqrstuv",
+      "hf_" + "1234567890abcdefghijklmnopqrstuv",
+    ];
+    const report = sanitizeToolOutputText(fakes.join(" "));
+    expect(report.redactedCount).toBe(fakes.length);
+    for (const fake of fakes) expect(report.sanitized).not.toContain(fake);
+    const prose = sanitizeToolOutputText("The slack channel and npm package are fine to mention.");
+    expect(prose.redactedCount).toBe(0);
+  });
 });
